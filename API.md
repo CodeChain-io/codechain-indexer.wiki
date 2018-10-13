@@ -70,6 +70,10 @@
 [Sample](https://husky.codechain.io/explorer/api/search/asset/Husky)
 ### /asset/:assetType
 [Sample](https://husky.codechain.io/explorer/api/asset/0x53000000000005a883066fd7934ccf9f9c92b4c82fa852b0b73b4b1348be3c3a)
+### /utxo/:address
+[Sample](https://husky.codechain.io/explorer/api/utxo/tcaqyqur2tpam5wgcspdey5vdxvxf95xuxh46esn5m6s7)
+### /utxo/:address/assetType
+[Sample](https://husky.codechain.io/explorer/api/utxo/tcaqyqur2tpam5wgcspdey5vdxvxf95xuxh46esn5m6s7/0x5300000000009165e572a0fb71b994a709b4342bccef4e7c1b9a609c70db99e2)
 
 ## Log
 ### /log/blockCount?date=2017-08-23
