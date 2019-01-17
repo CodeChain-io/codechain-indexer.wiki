@@ -1,6 +1,6 @@
 * [Accounts](Database-schema---Account)
 * [Blocks](Database-schema---Block)
-* [Transactions](Database-schema---Transaction)
+* [Transactions](Database-schema---Transactions)
 * [AssetScheme](Database-schema---AssetScheme)
 * [UTXOs](Database-schema---UTXO)
 * [Logs](Database-schema---Log)
