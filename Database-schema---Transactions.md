@@ -21,7 +21,6 @@
 ### Foreign-key constraints
     "Transactions_blockHash_fkey" FOREIGN KEY ("blockHash") REFERENCES "Blocks"(hash) ON DELETE CASCADE
 ### Referenced by
-    TABLE ""AssetDecomposeInputs"" CONSTRAINT "AssetDecomposeInputs_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
     TABLE ""AssetMintOutputs"" CONSTRAINT "AssetMintOutputs_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
     TABLE ""AssetSchemes"" CONSTRAINT "AssetSchemes_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
     TABLE ""AssetTransferBurns"" CONSTRAINT "AssetTransferBurns_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
@@ -226,23 +225,6 @@
     "AssetTransferBurns_pkey" PRIMARY KEY, btree (id)
 #### Foreign-key constraints
     "AssetTransferBurns_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
-
-### AssetDecomposeInputs
-|     Column      |           Type           | Collation | Nullable |                      Default                       | Storage  | Stats target | Description 
-|-----------------|--------------------------|-----------|----------|----------------------------------------------------|----------|--------------|-------------
-| id              | bigint                   |           | not null | nextval('"AssetDecomposeInputs_id_seq"'::regclass) | plain    |              | 
-| transactionHash | character varying(255)   |           | not null |                                                    | extended |              | 
-| prevOut         | jsonb                    |           | not null |                                                    | extended |              | 
-| timelock        | jsonb                    |           |          |                                                    | extended |              | 
-| owner           | character varying(255)   |           |          |                                                    | extended |              | 
-| assetType       | character varying(255)   |           | not null |                                                    | extended |              | 
-| lockScript      | jsonb                    |           | not null |                                                    | extended |              | 
-| unlockScript    | jsonb                    |           | not null |                                                    | extended |              | 
-
-#### Indexes
-    "AssetDecomposeInputs_pkey" PRIMARY KEY, btree (id)
-#### Foreign-key constraints
-    "AssetDecomposeInputs_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
 
 ## Outputs
 ### AssetMintOutputs
