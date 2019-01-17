@@ -2,6 +2,7 @@
 |      Column      |           Type           | Collation | Nullable | Default | Storage  | Stats target | Description 
 |------------------|--------------------------|-----------|----------|---------|----------|--------------|-------------
 | hash             | character varying(255)   |           | not null |         | extended |              | 
+| tracker          | character varying(255)   |           |          |         | extended |              |
 | blockNumber      | integer                  |           |          |         | plain    |              | 
 | blockHash        | character varying(255)   |           |          |         | extended |              | 
 | transactionIndex | integer                  |           |          |         | plain    |              | 
