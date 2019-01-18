@@ -41,6 +41,9 @@
     TABLE ""TransferAssets"" CONSTRAINT "TransferAssets_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
     TABLE ""UTXOs"" CONSTRAINT "UTXOs_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
     TABLE ""UTXOs"" CONSTRAINT "UTXOs_usedTransactionHash_fkey" FOREIGN KEY ("usedTransactionHash") REFERENCES "Transactions"(hash) ON DELETE SET NULL
+    TABLE ""UnwrapCCCs"" CONSTRAINT "UnwrapCCCs_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
+    TABLE ""WrapCCCs"" CONSTRAINT "WrapCCCs_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
+
 
 ## MintAssets
 |     Column      |           Type           | Collation | Nullable | Default | Storage  | Stats target | Description 
