@@ -55,7 +55,14 @@
 | approver        | character varying(255)   |           |          |         | extended |              | 
 | administrator   | character varying(255)   |           |          |         | extended |              | 
 | approvals       | jsonb                    |           | not null |         | extended |              | 
+| allowedScriptHashes | jsonb                    |           | not null |         | extended |              | 
+| lockScriptHash  | character varying(255)   |           | not null |         | extended |              | 
+| parameters      | jsonb                    |           | not null |         | extended |              | 
+| supply          | numeric(20,0)            |           | not null |         | main     |              | 
 | assetName       | character varying(255)   |           |          |         | extended |              | 
+| recipient       | character varying(255)   |           | not null |         | extended |              | 
+| assetType       | character varying(255)   |           | not null |         | extended |              | 
+
 ### Indexes
     "MintAssets_pkey" PRIMARY KEY, btree ("transactionHash")
 ### Foreign-key constraints
@@ -82,8 +89,14 @@
 | metadata        | character varying(255)   |           | not null |         | extended |              | 
 | approver        | character varying(255)   |           |          |         | extended |              | 
 | administrator   | character varying(255)   |           |          |         | extended |              | 
+| allowedScriptHashes | jsonb                    |           | not null |         | extended |              | 
 | approvals       | jsonb                    |           | not null |         | extended |              | 
+| lockScriptHash  | character varying(255)   |           | not null |         | extended |              | 
+| parameters      | jsonb                    |           | not null |         | extended |              | 
+| supply          | numeric(20,0)            |           | not null |         | main     |              | 
 | assetName       | character varying(255)   |           |          |         | extended |              | 
+| recipient       | character varying(255)   |           | not null |         | extended |              | 
+| assetType       | character varying(255)   |           | not null |         | extended |              | 
 
 ### Indexes
     "ComposeAssets_pkey" PRIMARY KEY, btree ("transactionHash")
@@ -256,24 +269,6 @@
     "AssetTransferBurns_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
 
 ## Outputs
-### AssetMintOutputs
-|     Column      |           Type           | Collation | Nullable |                    Default                     | Storage  | Stats target | Description 
-|-----------------|--------------------------|-----------|----------|------------------------------------------------|----------|--------------|-------------
-| id              | bigint                   |           | not null | nextval('"AssetMintOutputs_id_seq"'::regclass) | plain    |              | 
-| transactionHash | character varying(255)   |           | not null |                                                | extended |              | 
-| lockScriptHash  | character varying(255)   |           | not null |                                                | extended |              | 
-| parameters      | jsonb                    |           | not null |                                                | extended |              | 
-| amount          | numeric(20,0)            |           | not null |                                                | main     |              | 
-| approver        | character varying(255)   |           |          |                                                | extended |              | 
-| administrator   | character varying(255)   |           |          |                                                | extended |              | 
-| recipient       | character varying(255)   |           | not null |                                                | extended |              | 
-| assetType       | character varying(255)   |           | not null |                                                | extended |              | 
-
-#### Indexes
-    "AssetMintOutputs_pkey" PRIMARY KEY, btree (id)
-#### Foreign-key constraints
-    "AssetMintOutputs_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
-
 ### AssetTransferOutputs
 |     Column      |           Type           | Collation | Nullable |                      Default                       | Storage  | Stats target | Description 
 |-----------------|--------------------------|-----------|----------|----------------------------------------------------|----------|--------------|-------------
