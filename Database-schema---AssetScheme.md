@@ -6,7 +6,8 @@
 | metadata        | character varying(255)   |           | not null |         | extended |              | 
 | approver        | character varying(255)   |           |          |         | extended |              | 
 | administrator   | character varying(255)   |           |          |         | extended |              | 
-| amount          | numeric(20,0)            |           |          |         | main     |              | 
+| allowedScriptHashes | jsonb                    |           | not null |         | extended |              |
+| supply          | numeric(20,0)            |           |          |         | main     |              | 
 | networkId       | character varying(255)   |           |          |         | extended |              | 
 | shardId         | integer                  |           |          |         | plain    |              | 
 ### Indexes
