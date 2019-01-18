@@ -145,7 +145,7 @@
 |-----------------|--------------------------|-----------|----------|---------|----------|--------------|-------------
 | transactionHash | character varying(255)   |           | not null |         | extended |              | 
 | receiver        | character varying(255)   |           | not null |         | extended |              | 
-| amount          | numeric(20,0)            |           | not null |         | main     |              | 
+| quantity        | numeric(20,0)            |           | not null |         | main     |              | 
 
 ### Indexes
     "Pays_pkey" PRIMARY KEY, btree ("transactionHash")
@@ -277,7 +277,7 @@
 | lockScriptHash  | character varying(255)   |           | not null |                                                    | extended |              | 
 | parameters      | jsonb                    |           | not null |                                                    | extended |              | 
 | assetType       | character varying(255)   |           | not null |                                                    | extended |              | 
-| amount          | numeric(20,0)            |           | not null |                                                    | main     |              | 
+| quantity        | numeric(20,0)            |           | not null |                                                    | main     |              | 
 | owner           | character varying(255)   |           |          |                                                    | extended |              | 
 | createdAt       | timestamp with time zone |           | not null |                                                    | plain    |              | 
 | updatedAt       | timestamp with time zone |           | not null |                                                    | plain    |              | 
