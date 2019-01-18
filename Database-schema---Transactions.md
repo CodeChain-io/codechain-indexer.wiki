@@ -99,6 +99,31 @@
 ### Foreign-key constraints
     "DecomposeAssets_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
 
+## WrapCCCs
+|     Column      |           Type           | Collation | Nullable | Default | Storage  | Stats target | Description 
+|-----------------|--------------------------|-----------|----------|---------|----------|--------------|-------------
+| transactionHash | character varying(255)   |           | not null |         | extended |              | 
+| shardId         | integer                  |           | not null |         | plain    |              | 
+| lockScriptHash  | character varying(255)   |           | not null |         | extended |              | 
+| parameters      | jsonb                    |           | not null |         | extended |              | 
+| quantity        | numeric(20,0)            |           | not null |         | main     |              | 
+
+### Indexes
+    "WrapCCCs_pkey" PRIMARY KEY, btree ("transactionHash")
+### Foreign-key constraints
+    "WrapCCCs_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
+
+## UnwrapCCCs
+|     Column      |           Type           | Collation | Nullable | Default | Storage  | Stats target | Description 
+|-----------------|--------------------------|-----------|----------|---------|----------|--------------|-------------
+| transactionHash | character varying(255)   |           | not null |         | extended |              | 
+| quantity        | bigint                   |           | not null |         | plain    |              | 
+
+### Indexes
+    "UnwrapCCCs_pkey" PRIMARY KEY, btree ("transactionHash")
+### Foreign-key constraints
+    "UnwrapCCCs_transactionHash_fkey" FOREIGN KEY ("transactionHash") REFERENCES "Transactions"(hash) ON DELETE CASCADE
+
 ## Pays
 |     Column      |           Type           | Collation | Nullable | Default | Storage  | Stats target | Description 
 |-----------------|--------------------------|-----------|----------|---------|----------|--------------|-------------
