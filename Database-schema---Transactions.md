@@ -133,7 +133,6 @@
 |     Column      |           Type           | Collation | Nullable | Default | Storage  | Stats target | Description 
 |-----------------|--------------------------|-----------|----------|---------|----------|--------------|-------------
 | transactionHash | character varying(255)   |           | not null |         | extended |              | 
-| quantity        | bigint                   |           | not null |         | plain    |              | 
 
 ### Indexes
     "UnwrapCCCs_pkey" PRIMARY KEY, btree ("transactionHash")
